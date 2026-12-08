@@ -233,6 +233,8 @@ Garage v2 到 v3（以后的大版本同理）。步骤遵循 Garage 的
 - 主机要提供 ansible-core 能用的 Python：在 Enterprise Linux 8 上，平台自带的 Python 3.6 不行。
 - 所有场景都在 Docker（systemd 容器）中运行，所以都能在 CI 中运行：每个发行版一个单节点；一个三节点
   集群；从 role 接管；小版本升级；v2 到 v3 的大版本升级；移除；非法输入。
+  在 Garage v3 GA 之前，大版本升级只手动运行（`workflow_dispatch`）：它测试的是 v3 预发布版，
+  这种 commit build 会被 Garage 原地重新构建，checksum 会变。
 - 一个 Vagrant 场景在发布前于本地运行：在真实虚拟机上的三节点集群。
 - 解析 Garage 的输出和生成 `garage.toml` 用插件实现，并有单元测试。
 
