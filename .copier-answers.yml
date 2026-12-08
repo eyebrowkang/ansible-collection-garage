@@ -1,7 +1,7 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY.
 # Run `copier update --trust` from this directory to pull template improvements.
 _commit: v1.8.0
-_src_path: .
+_src_path: https://git.utlas.de/eyebrowkang/ansible-development.git
 author: eyebrowkang
 ci_platform: github
 collection_dependencies: {}
