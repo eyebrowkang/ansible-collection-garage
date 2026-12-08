@@ -1,7 +1,7 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY.
 # Run `copier update --trust` from this directory to pull template improvements.
-_commit: v1.8.0
-_src_path: .
+_commit: v1.9.0
+_src_path: https://git.utlas.de/eyebrowkang/ansible-development.git
 author: eyebrowkang
 ci_platform: github
 collection_dependencies: {}
@@ -14,7 +14,6 @@ collection_tags:
 - storage
 - s3
 - garage
-dependency_updates: true
 include_arm64: false
 include_docker: true
 include_plugins: false

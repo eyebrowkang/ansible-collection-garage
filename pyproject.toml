@@ -23,7 +23,7 @@ dev = [
 ]
 vagrant = [
     {include-group = "dev"},
-    "molecule-plugins[vagrant]>=25.8,<26",
+    "molecule-plugins[vagrant]>=26.11,<27",
     "python-vagrant>=1.0",
     "libvirt-python>=10",
 ]

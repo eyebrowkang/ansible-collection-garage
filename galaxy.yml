@@ -41,4 +41,3 @@ build_ignore:
   - .ansible-lint
   - .yamllint.yml
   - .python-version
-  - renovate.json

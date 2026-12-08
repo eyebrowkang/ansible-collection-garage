@@ -59,16 +59,12 @@ check:
 
 destroy:
 	uv run molecule destroy
-# molecule-plugins#301: the vagrant module/filter aren't on Ansible's default search
-# path. Compute the package paths at runtime (no hardcoded python version) and export
-# them so molecule can find the vagrant module. See docs/molecule-301-workaround.md
+
+# The vagrant scenario. Its driver (molecule-plugins[vagrant]) runs the
+# community.vagrant.vagrant module; molecule installs that collection itself.
 test-vm:
-	ANSIBLE_LIBRARY="$$(uv run python -c 'import os, molecule_plugins.vagrant as m; print(os.path.join(os.path.dirname(m.__file__), "modules"))')" \
-	ANSIBLE_FILTER_PLUGINS="$$(uv run python -c 'import os, molecule as m; print(os.path.join(os.path.dirname(m.__file__), "provisioner", "ansible", "plugins", "filter"))')" \
 	uv run molecule test -s vagrant
 
-# Cleanup for the vagrant scenario — same molecule-plugins#301 env workaround as test-vm.
+# Cleanup for the vagrant scenario.
 destroy-vm:
-	ANSIBLE_LIBRARY="$$(uv run python -c 'import os, molecule_plugins.vagrant as m; print(os.path.join(os.path.dirname(m.__file__), "modules"))')" \
-	ANSIBLE_FILTER_PLUGINS="$$(uv run python -c 'import os, molecule as m; print(os.path.join(os.path.dirname(m.__file__), "provisioner", "ansible", "plugins", "filter"))')" \
 	uv run molecule destroy -s vagrant
