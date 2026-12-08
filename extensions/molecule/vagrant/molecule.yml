@@ -2,10 +2,6 @@
 # Vagrant + libvirt scenario, before a release (docs/design.md, "Supported platforms and
 # tests"): the cluster scenario - three storage nodes and a gateway, the same playbooks and
 # test variables - on real VMs. Runs locally (`make test-vm`; needs libvirt + KVM).
-#
-# molecule-plugins#301: run this via `make test-vm`, which exports ANSIBLE_LIBRARY /
-# ANSIBLE_FILTER_PLUGINS so Ansible can find the vagrant module/filter. A bare
-# `molecule test -s vagrant` fails without those (see docs/molecule-301-workaround.md).
 dependency:
   name: galaxy   # auto-installs collections.yml + requirements.yml (scenario-absolute paths)
 
