@@ -283,6 +283,8 @@ Changing any of them is a breaking change (after 1.0: a major version).
 - Every scenario runs in Docker (systemd containers), so it runs in CI: one node per
   distribution; a three-node cluster; taking over from the role; minor upgrade; major
   upgrade v2 to v3; removal; invalid input.
+  Until Garage v3 GA, the major upgrade runs by hand only (`workflow_dispatch`): it tests a
+  v3 pre-release, a commit build Garage rebuilds in place, so its checksum changes.
 - One Vagrant scenario runs before a release, locally: a three-node cluster on real VMs.
 - Parsing Garage's output and building `garage.toml` are plugins with unit tests.
 

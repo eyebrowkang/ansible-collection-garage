@@ -30,6 +30,7 @@ jobs:
     outputs:
       code: ${{ steps.changes.outputs.code }}
       distros: ${{ steps.matrix.outputs.distros }}
+      scenarios: ${{ steps.scenarios.outputs.scenarios }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -77,6 +78,16 @@ jobs:
             distros=$(jq -c . <<< "$ALL")
           fi
           echo "distros=$distros" >> "$GITHUB_OUTPUT"
+      # major upgrades to v3.0.0-beta1, a commit build Garage rebuilds in place: its checksum
+      # changes under the test (#9). Until v3 GA it runs by hand only.
+      - name: Pick the scenarios
+        id: scenarios
+        run: |
+          scenarios='["cluster", "takeover", "lifecycle", "negative"]'
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            scenarios=$(jq -c '. + ["major"]' <<< "$scenarios")
+          fi
+          echo "scenarios=$(jq -c . <<< "$scenarios")" >> "$GITHUB_OUTPUT"
 
   lint:
     runs-on: ubuntu-latest
@@ -143,7 +154,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [cluster, takeover, major, lifecycle, negative]
+        scenario: ${{ fromJSON(needs.plan.outputs.scenarios) }}
     steps:
       - uses: actions/checkout@v7
         with:
